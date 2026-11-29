@@ -17,6 +17,16 @@ class Videojuego {
     required this.imagen,
   });
 
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'nombre': nombre,
+    'genero': genero,
+    'plataforma': plataforma,
+    'calificacion': calificacion,
+    'descripcion': descripcion,
+    'imagen': imagen,
+  };
+
   factory Videojuego.fromJson(Map<String, dynamic> json) {
     return Videojuego(
       id: json['id'] as int,

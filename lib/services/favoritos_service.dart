@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/videojuego.dart';
 
-/// Colección en memoria compartida por las pantallas durante esta sesión.
+/// Colección compartida; DatosLocalesService restaura y guarda sus cambios.
 class FavoritosService extends ChangeNotifier {
   static final FavoritosService instancia = FavoritosService();
 
