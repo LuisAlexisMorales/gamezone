@@ -4,7 +4,8 @@ Este documento describe la primera etapa (PR #2). Perfil y navegación se
 completaron después en el [PR #3](https://github.com/LuisAlexisMorales/gamezone/pull/3).
 La entrega actual está descrita en [INTEGRANTE_2.md](INTEGRANTE_2.md).
 
-Repositorio: LuisAlexisMorales/gamezone. Integrante: al3-dan.
+Repositorio: LuisAlexisMorales/gamezone.
+Integrante: Daniel Alejandro Lopez Camarillo (usuario GitHub: al3-dan).
 Rama: feature/favoritos, basada en main después de la fusión del PR #1.
 
 ## Funcionamiento

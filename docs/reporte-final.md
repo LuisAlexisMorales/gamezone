@@ -1,7 +1,7 @@
 # Reporte final — GameZone
 
 **Proyecto:** GameZone (catálogo de videojuegos)  
-**Bina:** _[Completar: Nombre integrante 1 — Nombre integrante 2]_  
+**Bina:** Luis Alexis Morales Jose — Daniel Alejandro Lopez Camarillo  
 **Repositorio:** https://github.com/LuisAlexisMorales/gamezone  
 **Rama de esta entrega:** `feature/api-videojuegos` (sobre `main`)  
 **Fecha de entrega:** 30 de noviembre de 2026
@@ -265,7 +265,7 @@ Las pruebas de API (`test/api_test.dart`) usan `MockClient` de `package:http/tes
 - [x] Pegar **link de Figma** en la sección 2.
 - [x] Preparar los **frames editables** para Figma en `docs/figma-import/`.
 - [ ] Importar los frames al archivo de Figma y publicar el enlace final.
-- [ ] Completar nombres de la **bina** en portada.
+- [x] Completar nombres de la **bina** en portada.
 - [ ] Exportar capturas Figma finales a `docs/figma/` (o enlazarlas).
 - [ ] Crear PR de `feature/api-videojuegos` → `main` y fusionar si el equipo lo aprueba.
 - [ ] Revisar que el repo sea accesible para el docente.
