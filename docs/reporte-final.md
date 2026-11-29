@@ -20,10 +20,11 @@
 
 ## 2. Diseño en Figma (mínimo 5 pantallas)
 
-> El diseño está preparado para importar en Figma; la bina debe publicar el
-> archivo con el enlace final y exportar las capturas definitivas.
+> El diseño está publicado en Figma con el enlace de abajo. Los frames SVG de
+> `docs/figma-import/` sirven como base editable y las capturas definitivas se
+> exportan desde ese archivo.
 
-- **Link Figma (Figma Make):** https://www.figma.com/make/OzjR4hEX8CiofjU180JBIg/Dise%C3%B1ar-pantallas-de-GameZone?code-node-id=0-6&p=f&t=JtazEkRX8PPqLjbD-0&fullscreen=1
+- **Link Figma (Figma Make):** https://www.figma.com/make/OzjR4hEX8CiofjU180JBIg/Dise%C3%B1ar-pantallas-de-GameZone?code-node-id=0-6&p=f&t=qHc2c3uu0KYk79eP-0&fullscreen=1
 - **Guía de diseño:** ver `docs/FIGMA.md` (tokens, layout por pantalla, notas de API).
 - **Frames editables listos para importar:** `docs/figma-import/` (7 SVG: 5 pantallas, variante de Favoritos y flujo). Vistas PNG en `docs/figma-import/preview/`. Instrucciones en `docs/figma-import/LEEME.md`.
 - **Referencias visuales generadas desde la app real:** `docs/figma/01-inicio.png` … `05-perfil.png`.
@@ -81,7 +82,7 @@ Flutter App (lib/)
 | Herramienta | Uso |
 |---|---|
 | Flutter / Dart | Desarrollo de la app (SDK ^3.12.0, Dart 3.x) |
-| Figma | Diseño de las 5 pantallas y flujo (frames SVG listos para importar; link final por publicar) |
+| Figma | Diseño de las 5 pantallas y flujo publicado con enlace compartible |
 | VS Code / Android Studio | Edición y ejecución |
 | Node.js + npm | Ejecutar la API mock |
 | json-server | Servidor REST mock para el catálogo |
@@ -265,7 +266,7 @@ Las pruebas de API (`test/api_test.dart`) usan `MockClient` de `package:http/tes
 
 - [x] Pegar **link de Figma** en la sección 2.
 - [x] Preparar los **frames editables** para Figma en `docs/figma-import/`.
-- [ ] Importar los frames al archivo de Figma y publicar el enlace final.
+- [x] Publicar el archivo de Figma y compartir el enlace (sección 2).
 - [x] Completar nombres de la **bina** en portada.
 - [ ] Exportar capturas Figma finales a `docs/figma/` (o enlazarlas).
 - [x] Crear y fusionar el PR de `feature/api-videojuegos` → `main` (PR #5, merge `8e150cc`).

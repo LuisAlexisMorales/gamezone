@@ -5,6 +5,9 @@
 > (`flutter run -d chrome`) sirven como base visual. Esta guía define el
 > contenido, layout y notas de API de cada pantalla.
 
+**Archivo publicado (Figma Make):**
+https://www.figma.com/make/OzjR4hEX8CiofjU180JBIg/Dise%C3%B1ar-pantallas-de-GameZone?code-node-id=0-6&p=f&t=qHc2c3uu0KYk79eP-0&fullscreen=1
+
 ## Identidad visual (tomada del código)
 
 | Token | Valor | Uso |
@@ -121,5 +124,5 @@ Dibuja flechas:
 - [x] Pantallas con endpoint marcadas claramente (Catálogo, Inicio, Detalle).
 - [ ] Importar los SVG al archivo de Figma de la bina.
 - [ ] Prototipar las transiciones (accesos, tarjetas → Detalle, barra inferior).
-- [ ] Link de Figma compartido (cualquier persona con el enlace puede ver).
+- [x] Link de Figma compartido (cualquier persona con el enlace puede ver).
 - [ ] Capturas PNG exportadas en `docs/figma/` o enlazadas en el reporte.
