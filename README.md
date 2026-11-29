@@ -10,8 +10,8 @@ Daniel Alejandro Lopez Camarillo) — entrega 30 de noviembre de 2026.
 1. **Inicio** — destacados y accesos rápidos.
 2. **Catálogo** — búsqueda, filtro por género y lista de tarjetas.
 3. **Detalle** — portada, calificación, plataformas y descripción.
-4. **Favoritos** — colección de sesión con estado vacío.
-5. **Perfil** — nombre editable, avatar y estadísticas.
+4. **Favoritos** — colección guardada en el dispositivo con estado vacío.
+5. **Perfil** — nombre guardado en el dispositivo, avatar y estadísticas.
 
 Navegación inferior con `IndexedStack` (Inicio, Catálogo, Favoritos, Perfil);
 Detalle se abre con `Navigator` desde cualquier tarjeta.
@@ -64,3 +64,7 @@ flutter build web --release
 - [docs/reporte-final.docx](docs/reporte-final.docx) — reporte final en Word para compartir.
 - [docs/capturas/](docs/capturas/) — evidencia: app corriendo, endpoints y flujo.
 - [tools/preparar_presentacion.ps1](tools/preparar_presentacion.ps1) — levanta la API y ejecuta la app en el Android conectado.
+
+## Persistencia local
+
+Favoritos y nombre se recuperan al reiniciar. Detalles y recorrido de evidencia: [docs/PERSISTENCIA.md](docs/PERSISTENCIA.md).
