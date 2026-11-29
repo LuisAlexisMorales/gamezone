@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Portada — GameZone</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    font-family: "Noto Sans", Arial, sans-serif;
+    color: #000000;
+  }
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    padding: 42px 72px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .pleca { width: 100%; max-width: 620px; height: auto; }
+  .logo { width: 92px; height: auto; margin: 22px 0 10px; }
+  .institucion {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-top: 18px;
+    text-transform: uppercase;
+  }
+  .institucion.small { font-size: 15px; letter-spacing: 2px; margin-top: 6px; }
+  .carrera { font-size: 14px; font-weight: 700; margin-top: 26px; }
+  .titulo {
+    font-size: 17px;
+    font-weight: 700;
+    font-style: italic;
+    margin: 46px 0 38px;
+    max-width: 560px;
+    line-height: 1.45;
+  }
+  .bloque { font-size: 14px; margin: 10px 0 4px; }
+  .valor { font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .fecha { font-size: 10px; margin-top: 30px; align-self: flex-end; text-align: right; }
+  .lema {
+    font-size: 8px;
+    font-weight: 700;
+    font-style: italic;
+    margin-top: auto;
+    align-self: center;
+  }
+</style>
+</head>
+<body>
+  <section class="page">
+    <img class="pleca" src="pleca-gob.png" alt="Pleca institucional">
+
+    <div class="institucion">TECNOLÓGICO NACIONAL DE MÉXICO</div>
+    <div class="institucion small">INSTITUTO TECNOLÓGICO DE TLAXIACO</div>
+
+    <img class="logo" src="logo-tec.png" alt="Logo Instituto Tecnológico de Tlaxiaco">
+
+    <div class="carrera">DESARROLLO DE APLICACIONES MÓVILES</div>
+
+    <div class="titulo">“GameZone — Catálogo de videojuegos con API REST y diseño en Figma”</div>
+
+    <div class="bloque">PRESENTA:</div>
+    <div class="valor">LUIS ALEXIS MORALES JOSE</div>
+    <div class="valor">DANIEL ALEJANDRO LOPEZ CAMARILLO</div>
+
+    <div class="bloque">DOCENTE:</div>
+    <div class="valor">Josué Israel Vásquez Martínez</div>
+
+    <div class="bloque">GRUPO: <span class="valor" style="display:inline;margin:0">7US</span></div>
+    <div class="bloque">CARRERA:</div>
+    <div class="valor">ING. EN SISTEMAS COMPUTACIONALES</div>
+
+    <div class="fecha">Tlaxiaco, Oax., 30 de noviembre de 2026.</div>
+
+    <div class="lema">“Educación, Ciencia y Tecnología, Progreso Día con Día”</div>
+  </section>
+</body>
+</html>

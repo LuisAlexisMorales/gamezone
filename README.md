@@ -60,3 +60,4 @@ flutter build web --release
 - [INTEGRANTE_2.md](INTEGRANTE_2.md) — entrega de perfil y navegación.
 - [docs/CONFLICTOS_GIT.md](docs/CONFLICTOS_GIT.md) — práctica de conflictos.
 - [PR_API.md](PR_API.md) — borrador del PR de la API y el diseño (base `main`).
+- [docs/portada/portada.html](docs/portada/portada.html) — portada institucional del reporte (vista PNG: `portada.png`).

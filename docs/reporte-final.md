@@ -1,3 +1,36 @@
+<div align="center">
+
+<img src="portada/pleca-gob.png" alt="Pleca institucional" width="560">
+
+**TECNOLÓGICO NACIONAL DE MÉXICO**  
+**INSTITUTO TECNOLÓGICO DE TLAXIACO**
+
+<img src="portada/logo-tec.png" alt="Logo Instituto Tecnológico de Tlaxiaco" width="90">
+
+**DESARROLLO DE APLICACIONES MÓVILES**
+
+**“GameZone — Catálogo de videojuegos con API REST y diseño en Figma”**
+
+PRESENTA:  
+**LUIS ALEXIS MORALES JOSE**  
+**DANIEL ALEJANDRO LOPEZ CAMARILLO**
+
+DOCENTE:  
+**Josué Israel Vásquez Martínez**
+
+GRUPO: **7US**  
+CARRERA: **ING. EN SISTEMAS COMPUTACIONALES**
+
+Tlaxiaco, Oax., 30 de noviembre de 2026.
+
+*“Educación, Ciencia y Tecnología, Progreso Día con Día”*
+
+</div>
+
+> Vista previa de la portada: [portada.png](portada/portada.png) · [Fuente HTML](portada/portada.html)
+
+---
+
 # Reporte final — GameZone
 
 **Proyecto:** GameZone (catálogo de videojuegos)  
@@ -264,6 +297,7 @@ Las pruebas de API (`test/api_test.dart`) usan `MockClient` de `package:http/tes
 
 ## Anexos / pendientes para cerrar entrega
 
+- [x] Aplicar la **portada institucional** (imágenes y datos en `docs/portada/`).
 - [x] Pegar **link de Figma** en la sección 2.
 - [x] Preparar los **frames editables** para Figma en `docs/figma-import/`.
 - [x] Publicar el archivo de Figma y compartir el enlace (sección 2).
