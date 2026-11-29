@@ -215,12 +215,13 @@ dart run tools/probar_api.dart             # prueba CLI del consumo real
 
 - **Repo:** https://github.com/LuisAlexisMorales/gamezone
 - **Ramas relevantes:** `main`, `feature/favoritos`, `feature/perfil-navegacion`, `feature/api-videojuegos`.
-- **PRs:** #1 modelo, #2 favoritos, #3 perfil/navegación; pendiente PR de `feature/api-videojuegos` (borrador de título y descripción en `PR_API.md`).
+- **PRs fusionados:** #1 modelo, #2 favoritos, #3 perfil/navegación, #4 API (primera entrega) y #5 API + diseño Figma (merge en `8e150cc`). Borrador del PR #5 en `PR_API.md`.
 
 ### Commits destacados (recientes)
 
 | Commit | Mensaje | Aporte |
 |---|---|---|
+| `8e150cc` | `Merge pull request #5 from LuisAlexisMorales/feature/api-videojuegos` | Entrega final integrada en `main` |
 | `8fc0536` | `feat(api): agregar API REST mock con json-server...` | `api-mock/db.json`, `package.json`, lock |
 | `daf8e6b` | `feat(app): consumir GET /videojuegos y GET /videojuegos/:id...` | `VideojuegosApi`, http, servicio con fallback, Detalle por id, tests |
 | `7f5876a` | `docs: documentar la API, endpoints por pantalla...` | README, `docs/API.md` |
@@ -267,6 +268,6 @@ Las pruebas de API (`test/api_test.dart`) usan `MockClient` de `package:http/tes
 - [ ] Importar los frames al archivo de Figma y publicar el enlace final.
 - [x] Completar nombres de la **bina** en portada.
 - [ ] Exportar capturas Figma finales a `docs/figma/` (o enlazarlas).
-- [ ] Crear PR de `feature/api-videojuegos` → `main` usando `PR_API.md` y fusionar si el equipo lo aprueba.
+- [x] Crear y fusionar el PR de `feature/api-videojuegos` → `main` (PR #5, merge `8e150cc`).
 - [ ] Revisar que el repo sea accesible para el docente.
 - [ ] (Opcional) Agregar capturas de la app corriendo y del endpoint en navegador/Postman.
