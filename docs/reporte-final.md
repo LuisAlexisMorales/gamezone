@@ -79,6 +79,15 @@ Tlaxiaco, Oax., 30 de noviembre de 2026.
 - Detalle → volver (`Navigator.pop`).
 - Inicio tiene accesos directos a Favoritos y Catálogo en el AppBar.
 
+### Flujo de la app (captura)
+
+![Flujo real de la app: pantallas, navegación y endpoints](capturas/08-flujo-app.png)
+
+> El diagrama muestra las 5 pantallas ejecutadas, las tres que consumen HTTP y
+> las dos que usan estado local. Detalle se abre por encima (`Navigator.push`)
+> y la barra inferior usa `IndexedStack`, por eso no se pierde la búsqueda ni
+> el nombre al cambiar de sección.
+
 ---
 
 ## 3. Arquitectura y cómo funciona
@@ -108,6 +117,86 @@ Flutter App (lib/)
 - Datos: `api-mock/db.json` (misma información que el JSON local, envuelta en `{ "videojuegos": [...] }`).
 - Levantar: `cd api-mock && npm install && npm run start` → `http://localhost:3000`.
 
+### Cómo funciona el endpoint y cómo se conecta con la app
+
+**1. El servidor.** `json-server` lee `api-mock/db.json`, donde está la clave
+`"videojuegos"` con los 6 objetos. Al iniciarlo expone automáticamente rutas
+REST: `GET /videojuegos` devuelve el arreglo completo y `GET /videojuegos/1`
+devuelve solo Minecraft. No hay base de datos ni autenticación: es una API mock.
+
+**2. Lo que responde el endpoint.** La app recibe exactamente este JSON (el
+mismo que se ve en el navegador):
+
+```json
+{
+  "id": 1,
+  "nombre": "Minecraft",
+  "genero": "Sandbox",
+  "plataforma": "PC, Consolas, Móvil",
+  "calificacion": 9.0,
+  "descripcion": "Explora mundos, construye estructuras y sobrevive utilizando tu creatividad.",
+  "imagen": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2399830/header.jpg"
+}
+```
+
+![Respuesta de GET /videojuegos en el navegador](capturas/06-endpoint-lista.png)
+
+![Respuesta de GET /videojuegos/1 en el navegador](capturas/07-endpoint-detalle.png)
+
+**3. El cliente en Flutter.** `lib/services/videojuegos_api.dart` usa
+`package:http`, arma la URL con la base `http://localhost:3000`, aplica un
+timeout de 5 segundos, valida el código 200, decodifica el JSON y lo convierte
+en objetos `Videojuego` con `Videojuego.fromJson`:
+
+```dart
+final respuesta = await _cliente
+    .get(Uri.parse('$_baseUrl/videojuegos'))
+    .timeout(_tiempoLimite);
+
+if (respuesta.statusCode != 200) {
+  throw Exception('Error HTTP ${respuesta.statusCode} al cargar el catálogo');
+}
+
+final List<dynamic> datos = jsonDecode(respuesta.body) as List<dynamic>;
+return datos
+    .map((dato) => Videojuego.fromJson(dato as Map<String, dynamic>))
+    .toList();
+```
+
+**4. La conexión pantalla ↔ endpoint.** `VideojuegoService` es el intermediario:
+
+| Pantalla | Llama a | Cuándo | Qué hace con la respuesta |
+|---|---|---|---|
+| Inicio | `GET /videojuegos` | `FutureBuilder` al construir | Toma los 3 primeros como destacados |
+| Catálogo | `GET /videojuegos` | `initState` | Llena la lista y aplica búsqueda/filtro |
+| Detalle | `GET /videojuegos/:id` | `initState` al abrir la tarjeta | Actualiza portada, género, calificación, plataformas y descripción |
+
+Si el servidor no responde, el servicio carga `assets/data/videojuegos.json`
+con `rootBundle` y expone `ultimaFuente` (`api` o `local`). En Detalle, si la
+petición falla, conserva el objeto que ya traía desde la lista. Así la app
+sigue funcionando aunque la API esté apagada.
+
+**5. URL base por plataforma.** Por defecto es `http://localhost:3000`. Para
+emulador Android se compila con
+`--dart-define=API_BASE_URL=http://10.0.2.2:3000`; en un dispositivo físico,
+con la IP de la PC. Ver `docs/API.md` para el detalle.
+
+### Evidencia de la app corriendo
+
+Estas capturas se tomaron con Flutter Web y la API levantada. En Detalle se
+tocó el corazón para guardar Minecraft; por eso Favoritos muestra 1 juego y
+Perfil muestra 1 favorito y 1 género (flujo real de extremo a extremo).
+
+![Inicio con destacados desde la API](capturas/01-inicio-app.png)
+
+![Catálogo con los 6 juegos de la API](capturas/02-catalogo-app.png)
+
+![Detalle de Minecraft desde GET /videojuegos/1](capturas/03-detalle-app.png)
+
+![Favoritos con Minecraft guardado desde Detalle](capturas/04-favoritos-app.png)
+
+![Perfil con estadísticas actualizadas](capturas/05-perfil-app.png)
+
 ---
 
 ## 4. Qué se ocupó
@@ -132,7 +221,7 @@ Flutter App (lib/)
 4. **Favoritos:** `FavoritosService` (ChangeNotifier), pantalla, widgets y pruebas (PR #2).
 5. **Perfil y navegación:** Perfil, `NavegacionScreen` con `IndexedStack`, widgets y pruebas (PR #3).
 6. **API REST:** `api-mock/` con json-server; `VideojuegosApi` (http) + respaldo local; consumo en Inicio, Catálogo y Detalle; pruebas (`feature/api-videojuegos`).
-7. **Diseño:** guía Figma y capturas de referencia (`docs/FIGMA.md`, `docs/figma/`).
+7. **Diseño:** guía Figma y capturas finales (`docs/FIGMA.md`, `docs/figma/`); evidencia de ejecución y endpoints en `docs/capturas/`.
 8. **Documentación:** README, `docs/API.md`, reporte final.
 
 ---
@@ -305,4 +394,4 @@ Las pruebas de API (`test/api_test.dart`) usan `MockClient` de `package:http/tes
 - [x] Exportar capturas Figma finales a `docs/figma/` (5 PNG actualizados).
 - [x] Crear y fusionar el PR de `feature/api-videojuegos` → `main` (PR #5, merge `8e150cc`).
 - [ ] Revisar que el repo sea accesible para el docente.
-- [ ] (Opcional) Agregar capturas de la app corriendo y del endpoint en navegador/Postman.
+- [x] Agregar capturas de la app corriendo, de los endpoints y del flujo (`docs/capturas/`).

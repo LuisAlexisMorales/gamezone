@@ -62,3 +62,4 @@ flutter build web --release
 - [PR_API.md](PR_API.md) — borrador del PR de la API y el diseño (base `main`).
 - [docs/portada/portada.html](docs/portada/portada.html) — portada institucional del reporte (vista PNG: `portada.png`).
 - [docs/reporte-final.docx](docs/reporte-final.docx) — reporte final en Word para compartir.
+- [docs/capturas/](docs/capturas/) — evidencia: app corriendo, endpoints y flujo.

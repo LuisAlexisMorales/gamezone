@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Roboto, Arial, sans-serif">
+  <defs>
+    <marker id="flecha" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L0 6 L9 3 z" fill="#4F9D91"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" fill="#F4F6FA"/>
+  <text x="40" y="52" fill="#24364B" font-size="28" font-weight="700">GameZone — Flujo real de la app</text>
+  <text x="40" y="80" fill="#607D8B" font-size="14">Ejecutada en Flutter Web con la API json-server en http://localhost:3000</text>
+
+  <!-- Fila superior: pantallas con API -->
+  <rect x="40" y="130" width="330" height="180" rx="18" fill="#FFFFFF" stroke="#24364B" stroke-width="2"/>
+  <rect x="40" y="130" width="330" height="40" rx="18" fill="#24364B"/>
+  <rect x="40" y="150" width="330" height="20" fill="#24364B"/>
+  <text x="60" y="156" fill="#FFFFFF" font-size="16" font-weight="700">01 · Inicio</text>
+  <text x="60" y="200" fill="#455A64" font-size="13">Destacados (3 juegos) y accesos rápidos</text>
+  <text x="60" y="226" fill="#4F9D91" font-size="13" font-weight="700">GET /videojuegos</text>
+  <text x="60" y="252" fill="#607D8B" font-size="12">FutureBuilder · loader / error</text>
+  <text x="60" y="278" fill="#607D8B" font-size="12">AppBar: Favoritos y Catálogo</text>
+
+  <rect x="435" y="130" width="330" height="180" rx="18" fill="#FFFFFF" stroke="#24364B" stroke-width="2"/>
+  <rect x="435" y="130" width="330" height="40" rx="18" fill="#24364B"/>
+  <rect x="435" y="150" width="330" height="20" fill="#24364B"/>
+  <text x="455" y="156" fill="#FFFFFF" font-size="16" font-weight="700">02 · Catálogo</text>
+  <text x="455" y="200" fill="#455A64" font-size="13">6 juegos · búsqueda · chips de género</text>
+  <text x="455" y="226" fill="#4F9D91" font-size="13" font-weight="700">GET /videojuegos</text>
+  <text x="455" y="252" fill="#607D8B" font-size="12">initState → lista de tarjetas</text>
+  <text x="455" y="278" fill="#607D8B" font-size="12">Estado vacío al filtrar</text>
+
+  <rect x="830" y="130" width="330" height="180" rx="18" fill="#FFFFFF" stroke="#24364B" stroke-width="2"/>
+  <rect x="830" y="130" width="330" height="40" rx="18" fill="#24364B"/>
+  <rect x="830" y="150" width="330" height="20" fill="#24364B"/>
+  <text x="850" y="156" fill="#FFFFFF" font-size="16" font-weight="700">03 · Detalle</text>
+  <text x="850" y="200" fill="#455A64" font-size="13">Portada, calificación, plataformas…</text>
+  <text x="850" y="226" fill="#4F9D91" font-size="13" font-weight="700">GET /videojuegos/:id</text>
+  <text x="850" y="252" fill="#607D8B" font-size="12">Navigator.push / pop (sin bottom nav)</text>
+  <text x="850" y="278" fill="#607D8B" font-size="12">Corazón → FavoritosService</text>
+
+  <!-- Fila inferior: estado local -->
+  <rect x="40" y="430" width="330" height="170" rx="18" fill="#FFFFFF" stroke="#4F9D91" stroke-width="2"/>
+  <rect x="40" y="430" width="330" height="40" rx="18" fill="#4F9D91"/>
+  <rect x="40" y="450" width="330" height="20" fill="#4F9D91"/>
+  <text x="60" y="456" fill="#FFFFFF" font-size="16" font-weight="700">04 · Favoritos</text>
+  <text x="60" y="500" fill="#455A64" font-size="13">Colección de sesión (local)</text>
+  <text x="60" y="526" fill="#24364B" font-size="13" font-weight="700">FavoritosService · ChangeNotifier</text>
+  <text x="60" y="552" fill="#607D8B" font-size="12">Minecraft guardado desde Detalle</text>
+  <text x="60" y="578" fill="#607D8B" font-size="12">Sin endpoint HTTP</text>
+
+  <rect x="435" y="430" width="330" height="170" rx="18" fill="#FFFFFF" stroke="#4F9D91" stroke-width="2"/>
+  <rect x="435" y="430" width="330" height="40" rx="18" fill="#4F9D91"/>
+  <rect x="435" y="450" width="330" height="20" fill="#4F9D91"/>
+  <text x="455" y="456" fill="#FFFFFF" font-size="16" font-weight="700">05 · Perfil</text>
+  <text x="455" y="500" fill="#455A64" font-size="13">Avatar J · nombre editable</text>
+  <text x="455" y="526" fill="#24364B" font-size="13" font-weight="700">Local / sesión</text>
+  <text x="455" y="552" fill="#607D8B" font-size="12">Stats: 1 favorito · 1 género</text>
+  <text x="455" y="578" fill="#607D8B" font-size="12">Sin endpoint HTTP</text>
+
+  <rect x="830" y="430" width="330" height="170" rx="18" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="850" y="466" fill="#607D8B" font-size="16" font-weight="700">Navegación inferior</text>
+  <text x="850" y="498" fill="#455A64" font-size="13">Inicio · Catálogo · Favoritos · Perfil</text>
+  <text x="850" y="524" fill="#4F9D91" font-size="13" font-weight="700">IndexedStack</text>
+  <text x="850" y="550" fill="#607D8B" font-size="12">Conserva búsqueda, filtro y favoritos</text>
+  <text x="850" y="576" fill="#607D8B" font-size="12">Detalle se abre por encima</text>
+
+  <!-- Flechas -->
+  <path d="M370 220 H435" stroke="#4F9D91" stroke-width="3" fill="none" marker-end="url(#flecha)"/>
+  <text x="402" y="208" fill="#4F9D91" font-size="11" text-anchor="middle">nav / acceso</text>
+  <path d="M765 220 H830" stroke="#4F9D91" stroke-width="3" fill="none" marker-end="url(#flecha)"/>
+  <text x="797" y="208" fill="#4F9D91" font-size="11" text-anchor="middle">tap tarjeta</text>
+  <path d="M995 310 V390 H205 V430" stroke="#4F9D91" stroke-width="3" fill="none" marker-end="url(#flecha)"/>
+  <text x="600" y="382" fill="#4F9D91" font-size="12" text-anchor="middle">corazón en Detalle → FavoritosService</text>
+  <path d="M205 310 V390 H600 V430" stroke="#4F9D91" stroke-width="3" fill="none" marker-end="url(#flecha)"/>
+  <text x="400" y="410" fill="#4F9D91" font-size="12" text-anchor="middle">barra inferior (IndexedStack)</text>
+  <path d="M370 515 H435" stroke="#4F9D91" stroke-width="3" fill="none" marker-end="url(#flecha)"/>
+  <text x="402" y="503" fill="#4F9D91" font-size="11" text-anchor="middle">nav</text>
+
+  <!-- Leyenda -->
+  <rect x="40" y="630" width="1120" height="52" rx="14" fill="#FFFFFF" stroke="#ECEFF1"/>
+  <circle cx="70" cy="656" r="9" fill="#24364B"/>
+  <text x="90" y="661" fill="#455A64" font-size="13">Consume HTTP (json-server)</text>
+  <circle cx="330" cy="656" r="9" fill="#4F9D91"/>
+  <text x="350" y="661" fill="#455A64" font-size="13">Estado local de sesión</text>
+  <text x="640" y="661" fill="#607D8B" font-size="13">Respaldo: assets/data/videojuegos.json si la API falla</text>
+  <text x="40" y="706" fill="#90A4AE" font-size="12">Evidencia: docs/capturas/01…05 (app corriendo) y 06…07 (endpoints)</text>
+</svg>

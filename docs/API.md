@@ -91,3 +91,8 @@ errores HTTP, uso de la API cuando responde y respaldo local cuando falla.
 ```powershell
 flutter test
 ```
+
+## Evidencia visual
+
+Capturas reales de los endpoints y de la app consumiéndolos (Inicio, Catálogo,
+Detalle, Favoritos, Perfil y flujo): ver `docs/capturas/`.
