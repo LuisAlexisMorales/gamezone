@@ -201,6 +201,8 @@ Perfil muestra 1 favorito y 1 género (flujo real de extremo a extremo).
 
 ![Perfil con estadísticas actualizadas](capturas/05-perfil-app.png)
 
+![App ejecutándose en el dispositivo Android conectado](capturas/09-dispositivo-android.png)
+
 ---
 
 ## 4. Qué se ocupó
