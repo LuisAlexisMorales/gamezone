@@ -61,3 +61,4 @@ flutter build web --release
 - [docs/CONFLICTOS_GIT.md](docs/CONFLICTOS_GIT.md) — práctica de conflictos.
 - [PR_API.md](PR_API.md) — borrador del PR de la API y el diseño (base `main`).
 - [docs/portada/portada.html](docs/portada/portada.html) — portada institucional del reporte (vista PNG: `portada.png`).
+- [docs/reporte-final.docx](docs/reporte-final.docx) — reporte final en Word para compartir.
