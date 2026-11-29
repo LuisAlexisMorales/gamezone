@@ -48,6 +48,22 @@ con `--dart-define=API_BASE_URL=...`:
 | Emulador Android | `http://10.0.2.2:3000` | `flutter run -d emulator-5554 --dart-define=API_BASE_URL=http://10.0.2.2:3000` |
 | Dispositivo físico | `http://<IP-de-tu-PC>:3000` | `flutter run --dart-define=API_BASE_URL=http://192.168.x.x:3000` |
 
+El script `npm run start` ya levanta `json-server` con `--host 0.0.0.0`
+para que el dispositivo pueda conectarse. Con cable USB también funciona:
+
+```powershell
+adb reverse tcp:3000 tcp:3000
+flutter run -d <id-del-dispositivo>
+```
+
+Así el dispositivo ve `http://localhost:3000` y no depende de la IP de la PC.
+Para un APK que se usará sin cable, compila con la IP de la PC
+(`ipconfig` → Wi-Fi):
+
+```powershell
+flutter build apk --release --dart-define=API_BASE_URL=http://192.168.1.83:3000
+```
+
 ## Pantallas que consumen un endpoint
 
 | Pantalla | Endpoint | Cuándo se llama | Qué hace con la respuesta | Manejo de error |

@@ -115,7 +115,11 @@ Flutter App (lib/)
 
 - Carpeta: `api-mock/` (Node + `json-server`).
 - Datos: `api-mock/db.json` (misma información que el JSON local, envuelta en `{ "videojuegos": [...] }`).
-- Levantar: `cd api-mock && npm install && npm run start` → `http://localhost:3000`.
+- Levantar: `cd api-mock && npm install && npm run start` → `http://localhost:3000`
+  (el script escucha en `0.0.0.0` para dispositivos Android).
+- Para la presentación con cable USB:
+  `.\tools\preparar_presentacion.ps1` levanta la API, hace
+  `adb reverse tcp:3000 tcp:3000` y ejecuta GameZone en el dispositivo conectado.
 
 ### Cómo funciona el endpoint y cómo se conecta con la app
 

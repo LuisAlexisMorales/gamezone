@@ -63,3 +63,4 @@ flutter build web --release
 - [docs/portada/portada.html](docs/portada/portada.html) — portada institucional del reporte (vista PNG: `portada.png`).
 - [docs/reporte-final.docx](docs/reporte-final.docx) — reporte final en Word para compartir.
 - [docs/capturas/](docs/capturas/) — evidencia: app corriendo, endpoints y flujo.
+- [tools/preparar_presentacion.ps1](tools/preparar_presentacion.ps1) — levanta la API y ejecuta la app en el Android conectado.
