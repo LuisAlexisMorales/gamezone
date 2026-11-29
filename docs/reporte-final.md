@@ -215,7 +215,7 @@ dart run tools/probar_api.dart             # prueba CLI del consumo real
 
 - **Repo:** https://github.com/LuisAlexisMorales/gamezone
 - **Ramas relevantes:** `main`, `feature/favoritos`, `feature/perfil-navegacion`, `feature/api-videojuegos`.
-- **PRs:** #1 modelo, #2 favoritos, #3 perfil/navegación; pendiente PR de `feature/api-videojuegos`.
+- **PRs:** #1 modelo, #2 favoritos, #3 perfil/navegación; pendiente PR de `feature/api-videojuegos` (borrador de título y descripción en `PR_API.md`).
 
 ### Commits destacados (recientes)
 
@@ -267,6 +267,6 @@ Las pruebas de API (`test/api_test.dart`) usan `MockClient` de `package:http/tes
 - [ ] Importar los frames al archivo de Figma y publicar el enlace final.
 - [x] Completar nombres de la **bina** en portada.
 - [ ] Exportar capturas Figma finales a `docs/figma/` (o enlazarlas).
-- [ ] Crear PR de `feature/api-videojuegos` → `main` y fusionar si el equipo lo aprueba.
+- [ ] Crear PR de `feature/api-videojuegos` → `main` usando `PR_API.md` y fusionar si el equipo lo aprueba.
 - [ ] Revisar que el repo sea accesible para el docente.
 - [ ] (Opcional) Agregar capturas de la app corriendo y del endpoint en navegador/Postman.
