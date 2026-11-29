@@ -1,7 +1,7 @@
 # Reporte final — GameZone
 
 **Proyecto:** GameZone (catálogo de videojuegos)  
-**Bina:** _[Completar: Nombre integrante 1 — Nombre integrante 2]_  
+**Bina:** Luis Alexis Morales Jose — Daniel Alejandro Lopez Camarillo  
 **Repositorio:** https://github.com/LuisAlexisMorales/gamezone  
 **Rama de esta entrega:** `feature/api-videojuegos` (sobre `main`)  
 **Fecha de entrega:** 30 de noviembre de 2026
@@ -20,10 +20,12 @@
 
 ## 2. Diseño en Figma (mínimo 5 pantallas)
 
-> **Pendiente de completar por la bina:** crear el archivo en Figma, pegar el link y exportar las capturas finales.
+> El diseño está preparado para importar en Figma; la bina debe publicar el
+> archivo con el enlace final y exportar las capturas definitivas.
 
-- **Link Figma:** _[pegar aquí el enlace compartido]_
+- **Link Figma (Figma Make):** https://www.figma.com/make/OzjR4hEX8CiofjU180JBIg/Dise%C3%B1ar-pantallas-de-GameZone?code-node-id=0-6&p=f&t=JtazEkRX8PPqLjbD-0&fullscreen=1
 - **Guía de diseño:** ver `docs/FIGMA.md` (tokens, layout por pantalla, notas de API).
+- **Frames editables listos para importar:** `docs/figma-import/` (7 SVG: 5 pantallas, variante de Favoritos y flujo). Vistas PNG en `docs/figma-import/preview/`. Instrucciones en `docs/figma-import/LEEME.md`.
 - **Referencias visuales generadas desde la app real:** `docs/figma/01-inicio.png` … `05-perfil.png`.
 
 ### Pantallas
@@ -79,7 +81,7 @@ Flutter App (lib/)
 | Herramienta | Uso |
 |---|---|
 | Flutter / Dart | Desarrollo de la app (SDK ^3.12.0, Dart 3.x) |
-| Figma | Diseño de las 5 pantallas y flujo (pendiente de link final) |
+| Figma | Diseño de las 5 pantallas y flujo (frames SVG listos para importar; link final por publicar) |
 | VS Code / Android Studio | Edición y ejecución |
 | Node.js + npm | Ejecutar la API mock |
 | json-server | Servidor REST mock para el catálogo |
@@ -213,7 +215,7 @@ dart run tools/probar_api.dart             # prueba CLI del consumo real
 
 - **Repo:** https://github.com/LuisAlexisMorales/gamezone
 - **Ramas relevantes:** `main`, `feature/favoritos`, `feature/perfil-navegacion`, `feature/api-videojuegos`.
-- **PRs:** #1 modelo, #2 favoritos, #3 perfil/navegación; pendiente PR de `feature/api-videojuegos`.
+- **PRs:** #1 modelo, #2 favoritos, #3 perfil/navegación; pendiente PR de `feature/api-videojuegos` (borrador de título y descripción en `PR_API.md`).
 
 ### Commits destacados (recientes)
 
@@ -260,9 +262,11 @@ Las pruebas de API (`test/api_test.dart`) usan `MockClient` de `package:http/tes
 
 ## Anexos / pendientes para cerrar entrega
 
-- [ ] Pegar **link de Figma** en la sección 2.
-- [ ] Completar nombres de la **bina** en portada.
+- [x] Pegar **link de Figma** en la sección 2.
+- [x] Preparar los **frames editables** para Figma en `docs/figma-import/`.
+- [ ] Importar los frames al archivo de Figma y publicar el enlace final.
+- [x] Completar nombres de la **bina** en portada.
 - [ ] Exportar capturas Figma finales a `docs/figma/` (o enlazarlas).
-- [ ] Crear PR de `feature/api-videojuegos` → `main` y fusionar si el equipo lo aprueba.
+- [ ] Crear PR de `feature/api-videojuegos` → `main` usando `PR_API.md` y fusionar si el equipo lo aprueba.
 - [ ] Revisar que el repo sea accesible para el docente.
 - [ ] (Opcional) Agregar capturas de la app corriendo y del endpoint en navegador/Postman.

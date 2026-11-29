@@ -1,4 +1,4 @@
-# Entrega del integrante 2: GameZone
+# Entrega del integrante 2: GameZone — Daniel Alejandro Lopez Camarillo
 
 ## Funcionalidades
 

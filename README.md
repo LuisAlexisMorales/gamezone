@@ -2,7 +2,8 @@
 
 Aplicación Flutter para explorar un catálogo de videojuegos: ver destacados,
 buscar y filtrar por género, consultar el detalle, guardar favoritos y
-administrar un perfil básico. Proyecto en binas — entrega 30 de noviembre de 2026.
+administrar un perfil básico. Proyecto en binas (Luis Alexis Morales Jose y
+Daniel Alejandro Lopez Camarillo) — entrega 30 de noviembre de 2026.
 
 ## Pantallas (5)
 
@@ -55,6 +56,7 @@ flutter build web --release
 ## Documentación del proyecto
 
 - [docs/API.md](docs/API.md) — API, endpoints y pantallas que los consumen.
-- [FAVORITOS.md](FAVORITOS.md) — módulo de favoritos (integrante 2).
+- [FAVORITOS.md](FAVORITOS.md) — módulo de favoritos (Daniel Alejandro Lopez Camarillo).
 - [INTEGRANTE_2.md](INTEGRANTE_2.md) — entrega de perfil y navegación.
 - [docs/CONFLICTOS_GIT.md](docs/CONFLICTOS_GIT.md) — práctica de conflictos.
+- [PR_API.md](PR_API.md) — borrador del PR de la API y el diseño (base `main`).
