@@ -32,6 +32,17 @@ que puedes usar como referencia para reproducir el diseño en Figma:
 > en Figma** (frames + flujo + link). Reprodúcelas en Figma y agrega el link
 > en el reporte.
 
+## Frames listos para importar
+
+En `docs/figma-import/` hay **7 SVG editables** con este mismo diseño:
+`01 Inicio`, `02 Catálogo`, `03 Detalle`, `04a Favoritos vacío`,
+`04b Favoritos con items`, `05 Perfil` y `00 Flujo`.
+
+Importarlos en Figma (**File → Import…**) crea los frames ya armados con
+textos, colores y formas reales de la app. Hay vistas PNG en
+`docs/figma-import/preview/`. Instrucciones detalladas:
+[`docs/figma-import/LEEME.md`](figma-import/LEEME.md).
+
 ## Frame base en Figma
 
 - Dispositivo: iPhone 13/14 (390 × 844) o Android similar.
@@ -104,9 +115,11 @@ Dibuja flechas:
 - Anota junto a Catálogo/Inicio/Detalle el endpoint correspondiente.
 
 ## Checklist Figma para la entrega
-- [ ] 5 pantallas (frames) creadas.
-- [ ] Flujo de navegación visible.
-- [ ] Cada pantalla tiene nota de fuente de datos (API o local).
-- [ ] Pantallas con endpoint marcadas claramente (Catálogo, Inicio, Detalle).
+- [x] 5 pantallas diseñadas (SVG importables en `docs/figma-import/`).
+- [x] Flujo de navegación visible (`00-flujo.svg`).
+- [x] Cada pantalla tiene nota de fuente de datos (API o local).
+- [x] Pantallas con endpoint marcadas claramente (Catálogo, Inicio, Detalle).
+- [ ] Importar los SVG al archivo de Figma de la bina.
+- [ ] Prototipar las transiciones (accesos, tarjetas → Detalle, barra inferior).
 - [ ] Link de Figma compartido (cualquier persona con el enlace puede ver).
 - [ ] Capturas PNG exportadas en `docs/figma/` o enlazadas en el reporte.

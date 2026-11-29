@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" font-family="Roboto, Arial, sans-serif">
+  <defs>
+    <marker id="flecha" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L0 6 L9 3 z" fill="#4F9D91"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="760" fill="#F4F6FA"/>
+  <text x="40" y="58" fill="#24364B" font-size="30" font-weight="700">GameZone — Flujo de navegación</text>
+  <text x="40" y="88" fill="#607D8B" font-size="15">IndexedStack conserva el estado de las 4 secciones. Detalle se abre con Navigator desde cualquier tarjeta.</text>
+
+  <!-- Fila superior -->
+  <rect x="40" y="150" width="260" height="180" rx="20" fill="#FFFFFF" stroke="#24364B" stroke-width="2"/>
+  <rect x="40" y="150" width="260" height="40" rx="20" fill="#24364B"/>
+  <rect x="40" y="170" width="260" height="20" fill="#24364B"/>
+  <text x="60" y="176" fill="#FFFFFF" font-size="16" font-weight="700">01 · Inicio</text>
+  <text x="60" y="220" fill="#455A64" font-size="13">Destacados + accesos rápidos</text>
+  <text x="60" y="246" fill="#4F9D91" font-size="13" font-weight="700">GET /videojuegos</text>
+  <text x="60" y="270" fill="#607D8B" font-size="12">3 primeros juegos</text>
+  <text x="60" y="296" fill="#607D8B" font-size="12">Loader / error / vacío</text>
+
+  <rect x="450" y="150" width="260" height="180" rx="20" fill="#FFFFFF" stroke="#24364B" stroke-width="2"/>
+  <rect x="450" y="150" width="260" height="40" rx="20" fill="#24364B"/>
+  <rect x="450" y="170" width="260" height="20" fill="#24364B"/>
+  <text x="470" y="176" fill="#FFFFFF" font-size="16" font-weight="700">02 · Catálogo</text>
+  <text x="470" y="220" fill="#455A64" font-size="13">Búsqueda + filtro por género</text>
+  <text x="470" y="246" fill="#4F9D91" font-size="13" font-weight="700">GET /videojuegos</text>
+  <text x="470" y="270" fill="#607D8B" font-size="12">Lista de tarjetas</text>
+  <text x="470" y="296" fill="#607D8B" font-size="12">Estado vacío al filtrar</text>
+
+  <rect x="860" y="150" width="260" height="180" rx="20" fill="#FFFFFF" stroke="#24364B" stroke-width="2"/>
+  <rect x="860" y="150" width="260" height="40" rx="20" fill="#24364B"/>
+  <rect x="860" y="170" width="260" height="20" fill="#24364B"/>
+  <text x="880" y="176" fill="#FFFFFF" font-size="16" font-weight="700">03 · Detalle</text>
+  <text x="880" y="220" fill="#455A64" font-size="13">Portada, stats, descripción</text>
+  <text x="880" y="246" fill="#4F9D91" font-size="13" font-weight="700">GET /videojuegos/:id</text>
+  <text x="880" y="270" fill="#607D8B" font-size="12">Corazón de favorito</text>
+  <text x="880" y="296" fill="#607D8B" font-size="12">Sin bottom nav (push/pop)</text>
+
+  <!-- Fila inferior -->
+  <rect x="40" y="440" width="260" height="180" rx="20" fill="#FFFFFF" stroke="#4F9D91" stroke-width="2"/>
+  <rect x="40" y="440" width="260" height="40" rx="20" fill="#4F9D91"/>
+  <rect x="40" y="460" width="260" height="20" fill="#4F9D91"/>
+  <text x="60" y="466" fill="#FFFFFF" font-size="16" font-weight="700">04 · Favoritos</text>
+  <text x="60" y="510" fill="#455A64" font-size="13">Colección de sesión</text>
+  <text x="60" y="536" fill="#24364B" font-size="13" font-weight="700">Local · FavoritosService</text>
+  <text x="60" y="560" fill="#607D8B" font-size="12">Variante vacía y con items</text>
+  <text x="60" y="586" fill="#607D8B" font-size="12">Sin endpoint HTTP</text>
+
+  <rect x="450" y="440" width="260" height="180" rx="20" fill="#FFFFFF" stroke="#4F9D91" stroke-width="2"/>
+  <rect x="450" y="440" width="260" height="40" rx="20" fill="#4F9D91"/>
+  <rect x="450" y="460" width="260" height="20" fill="#4F9D91"/>
+  <text x="470" y="466" fill="#FFFFFF" font-size="16" font-weight="700">05 · Perfil</text>
+  <text x="470" y="510" fill="#455A64" font-size="13">Nombre editable + avatar</text>
+  <text x="470" y="536" fill="#24364B" font-size="13" font-weight="700">Local · sesión</text>
+  <text x="470" y="560" fill="#607D8B" font-size="12">Favoritos y géneros únicos</text>
+  <text x="470" y="586" fill="#607D8B" font-size="12">Sin endpoint HTTP</text>
+
+  <rect x="860" y="440" width="260" height="180" rx="20" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="880" y="476" fill="#607D8B" font-size="16" font-weight="700">Barra inferior</text>
+  <text x="880" y="506" fill="#455A64" font-size="13">Inicio · Catálogo</text>
+  <text x="880" y="530" fill="#455A64" font-size="13">Favoritos · Perfil</text>
+  <text x="880" y="562" fill="#4F9D91" font-size="13" font-weight="700">IndexedStack</text>
+  <text x="880" y="588" fill="#607D8B" font-size="12">Conserva búsqueda y nombre</text>
+
+  <!-- Flechas -->
+  <path d="M300 240 H450" stroke="#4F9D91" stroke-width="3" fill="none" marker-end="url(#flecha)"/>
+  <text x="375" y="228" fill="#4F9D91" font-size="12" text-anchor="middle">acceso / nav</text>
+  <path d="M710 240 H860" stroke="#4F9D91" stroke-width="3" fill="none" marker-end="url(#flecha)"/>
+  <text x="785" y="228" fill="#4F9D91" font-size="12" text-anchor="middle">tap en tarjeta</text>
+  <path d="M990 330 V410 H170 V440" stroke="#4F9D91" stroke-width="3" fill="none" marker-end="url(#flecha)"/>
+  <text x="600" y="402" fill="#4F9D91" font-size="12" text-anchor="middle">corazón desde Detalle</text>
+  <path d="M170 330 V410 H580 V440" stroke="#4F9D91" stroke-width="3" fill="none" marker-end="url(#flecha)"/>
+  <text x="380" y="428" fill="#4F9D91" font-size="12" text-anchor="middle">nav inferior</text>
+  <path d="M300 530 H450" stroke="#4F9D91" stroke-width="3" fill="none" marker-end="url(#flecha)"/>
+  <text x="375" y="518" fill="#4F9D91" font-size="12" text-anchor="middle">nav inferior</text>
+
+  <!-- Leyenda -->
+  <rect x="40" y="670" width="1080" height="56" rx="14" fill="#FFFFFF" stroke="#ECEFF1"/>
+  <circle cx="70" cy="698" r="9" fill="#4F9D91"/>
+  <text x="90" y="703" fill="#455A64" font-size="13">Consume endpoint HTTP</text>
+  <circle cx="330" cy="698" r="9" fill="#24364B"/>
+  <text x="350" y="703" fill="#455A64" font-size="13">Datos locales de sesión</text>
+  <rect x="600" y="689" width="24" height="18" rx="4" fill="none" stroke="#B0BEC5" stroke-dasharray="5 4"/>
+  <text x="636" y="703" fill="#455A64" font-size="13">Contenedor de navegación</text>
+  <text x="900" y="703" fill="#607D8B" font-size="13">API: api-mock/json-server :3000</text>
+
+  <text x="40" y="748" fill="#90A4AE" font-size="12">Fuente: docs/FIGMA.md · implementación en lib/screens · datos reales en api-mock/db.json</text>
+</svg>
