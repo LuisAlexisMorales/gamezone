@@ -1,9 +1,9 @@
 # Guía de diseño para Figma — GameZone
 
 > Objetivo: crear **mínimo 5 pantallas** del proyecto GameZone en Figma.
-> Las capturas de referencia en `docs/figma/*.png` (si existen) o la app real
-> (`flutter run -d chrome`) sirven como base visual. Esta guía define el
-> contenido, layout y notas de API de cada pantalla.
+> Las capturas finales exportadas desde Figma están en `docs/figma/*.png` y la
+> app real (`flutter run -d chrome`) sirve como base visual. Esta guía define
+> el contenido, layout y notas de API de cada pantalla.
 
 **Archivo publicado (Figma Make):**
 https://www.figma.com/make/OzjR4hEX8CiofjU180JBIg/Dise%C3%B1ar-pantallas-de-GameZone?code-node-id=0-6&p=f&t=qHc2c3uu0KYk79eP-0&fullscreen=1
@@ -20,10 +20,9 @@ https://www.figma.com/make/OzjR4hEX8CiofjU180JBIg/Dise%C3%B1ar-pantallas-de-Game
 | Bordes inputs | radio 14 | `InputDecorationTheme` |
 | Tipografía | Roboto / Material 3 | por defecto en Flutter |
 
-## Referencias visuales (generadas desde la app real)
+## Capturas finales (exportadas desde Figma)
 
-En `docs/figma/` hay 5 capturas generadas con la app (tema y datos reales)
-que puedes usar como referencia para reproducir el diseño en Figma:
+En `docs/figma/` están las 5 pantallas definitivas del archivo publicado:
 
 - `docs/figma/01-inicio.png`
 - `docs/figma/02-catalogo.png`
@@ -31,9 +30,8 @@ que puedes usar como referencia para reproducir el diseño en Figma:
 - `docs/figma/04-favoritos.png`
 - `docs/figma/05-perfil.png`
 
-> Nota: estas capturas son una referencia rápida; la entrega pide el **diseño
-> en Figma** (frames + flujo + link). Reprodúcelas en Figma y agrega el link
-> en el reporte.
+> Estas imágenes son el entregable visual final; `docs/figma-import/preview/`
+> contiene vistas previas generadas desde los SVG bases, no desde Figma.
 
 ## Frames listos para importar
 
@@ -125,4 +123,4 @@ Dibuja flechas:
 - [ ] Importar los SVG al archivo de Figma de la bina.
 - [ ] Prototipar las transiciones (accesos, tarjetas → Detalle, barra inferior).
 - [x] Link de Figma compartido (cualquier persona con el enlace puede ver).
-- [ ] Capturas PNG exportadas en `docs/figma/` o enlazadas en el reporte.
+- [x] Capturas PNG exportadas en `docs/figma/` y enlazadas en el reporte.

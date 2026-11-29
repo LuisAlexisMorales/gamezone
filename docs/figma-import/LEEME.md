@@ -45,6 +45,7 @@ publicado.
 7. **Share → Copy link** con acceso de "Anyone with the link can view" y pega
    el enlace en `docs/reporte-final.md` (sección 2) y en `docs/FIGMA.md`.
 8. Exporta cada frame como PNG (**Export → 1x**) y guárdalos en `docs/figma/`.
+   Ese paso ya está hecho: las 5 capturas finales están en esa carpeta.
 
 ## Notas para la defensa
 

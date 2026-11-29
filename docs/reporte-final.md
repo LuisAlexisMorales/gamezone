@@ -54,13 +54,13 @@ Tlaxiaco, Oax., 30 de noviembre de 2026.
 ## 2. Diseño en Figma (mínimo 5 pantallas)
 
 > El diseño está publicado en Figma con el enlace de abajo. Los frames SVG de
-> `docs/figma-import/` sirven como base editable y las capturas definitivas se
-> exportan desde ese archivo.
+> `docs/figma-import/` sirven como base editable y las capturas definitivas ya
+> exportadas desde Figma están en `docs/figma/`.
 
 - **Link Figma (Figma Make):** https://www.figma.com/make/OzjR4hEX8CiofjU180JBIg/Dise%C3%B1ar-pantallas-de-GameZone?code-node-id=0-6&p=f&t=qHc2c3uu0KYk79eP-0&fullscreen=1
 - **Guía de diseño:** ver `docs/FIGMA.md` (tokens, layout por pantalla, notas de API).
 - **Frames editables listos para importar:** `docs/figma-import/` (7 SVG: 5 pantallas, variante de Favoritos y flujo). Vistas PNG en `docs/figma-import/preview/`. Instrucciones en `docs/figma-import/LEEME.md`.
-- **Referencias visuales generadas desde la app real:** `docs/figma/01-inicio.png` … `05-perfil.png`.
+- **Capturas finales exportadas desde Figma:** `docs/figma/01-inicio.png`, `02-catalogo.png`, `03-detalle.png`, `04-favoritos.png` y `05-perfil.png`.
 
 ### Pantallas
 
@@ -302,7 +302,7 @@ Las pruebas de API (`test/api_test.dart`) usan `MockClient` de `package:http/tes
 - [x] Preparar los **frames editables** para Figma en `docs/figma-import/`.
 - [x] Publicar el archivo de Figma y compartir el enlace (sección 2).
 - [x] Completar nombres de la **bina** en portada.
-- [ ] Exportar capturas Figma finales a `docs/figma/` (o enlazarlas).
+- [x] Exportar capturas Figma finales a `docs/figma/` (5 PNG actualizados).
 - [x] Crear y fusionar el PR de `feature/api-videojuegos` → `main` (PR #5, merge `8e150cc`).
 - [ ] Revisar que el repo sea accesible para el docente.
 - [ ] (Opcional) Agregar capturas de la app corriendo y del endpoint en navegador/Postman.
