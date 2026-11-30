@@ -39,6 +39,17 @@ Tlaxiaco, Oax., 30 de noviembre de 2026.
 **Rama de esta entrega:** `main` (PR #6 integrado)
 **Fecha de entrega:** 30 de noviembre de 2026
 
+**APK release (Android):** [GameZone-release.apk](../apk/GameZone-release.apk) ·
+[Descarga directa desde GitHub](https://github.com/LuisAlexisMorales/gamezone/raw/main/apk/GameZone-release.apk) ·
+SHA-256: `91974D4764D441599B208D4EE354C5A1F501335A21EB19AF7D557983BEEB3CEF`
+
+> Instalación: descarga el APK y ábrelo en el Android (permitir instalar desde
+> fuentes desconocidas), o ejecuta `adb install -r apk/GameZone-release.apk`.
+> Para ver el consumo de la API, conecta el USB y ejecuta
+> `.\tools\preparar_presentacion.ps1`; sin la API disponible el APK usa el
+> respaldo local y el catálogo sigue funcionando. Instrucciones en
+> [`apk/README.md`](../apk/README.md).
+
 ---
 
 ## 1. Problemática y objetivo
@@ -401,6 +412,7 @@ Las pruebas de API (`test/api_test.dart`) usan `MockClient` de `package:http/tes
 - [x] Crear y fusionar el PR de `feature/api-videojuegos` → `main` (PR #5, merge `8e150cc`).
 - [ ] Revisar que el repo sea accesible para el docente.
 - [x] Agregar capturas de la app corriendo, de los endpoints y del flujo (`docs/capturas/`).
+- [x] Incluir el APK release en `apk/` y enlazarlo en el reporte.
 
 
 ## 12. Mejoras integradas y aportación del integrante 2
