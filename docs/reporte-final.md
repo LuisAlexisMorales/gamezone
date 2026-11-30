@@ -36,7 +36,7 @@ Tlaxiaco, Oax., 30 de noviembre de 2026.
 **Proyecto:** GameZone (catálogo de videojuegos)  
 **Bina:** Luis Alexis Morales Jose — Daniel Alejandro Lopez Camarillo  
 **Repositorio:** https://github.com/LuisAlexisMorales/gamezone  
-**Rama de esta entrega:** `feature/api-videojuegos` (sobre `main`)  
+**Rama de esta entrega:** `main` (PR #6 integrado)
 **Fecha de entrega:** 30 de noviembre de 2026
 
 ---
@@ -60,7 +60,7 @@ Tlaxiaco, Oax., 30 de noviembre de 2026.
 - **Link Figma (Figma Make):** https://www.figma.com/make/OzjR4hEX8CiofjU180JBIg/Dise%C3%B1ar-pantallas-de-GameZone?code-node-id=0-6&p=f&t=qHc2c3uu0KYk79eP-0&fullscreen=1
 - **Guía de diseño:** ver `docs/FIGMA.md` (tokens, layout por pantalla, notas de API).
 - **Frames editables listos para importar:** `docs/figma-import/` (7 SVG: 5 pantallas, variante de Favoritos y flujo). Vistas PNG en `docs/figma-import/preview/`. Instrucciones en `docs/figma-import/LEEME.md`.
-- **Capturas finales exportadas desde Figma:** `docs/figma/01-inicio.png`, `02-catalogo.png`, `03-detalle.png`, `04-favoritos.png` y `05-perfil.png`.
+- **Capturas de la entrega base exportadas desde Figma:** `docs/figma/01-inicio.png`, `02-catalogo.png`, `03-detalle.png`, `04-favoritos.png` y `05-perfil.png`.
 
 ### Pantallas
 
@@ -69,12 +69,12 @@ Tlaxiaco, Oax., 30 de noviembre de 2026.
 | 1 | Inicio | Bienvenida, destacados (3 juegos), accesos a Catálogo/Favoritos | `GET /videojuegos` |
 | 2 | Catálogo | Búsqueda, filtro por género, lista de tarjetas, contador | `GET /videojuegos` |
 | 3 | Detalle | Portada, nombre, género, calificación, plataformas, descripción, favorito | `GET /videojuegos/:id` |
-| 4 | Favoritos | Lista de favoritos o estado vacío | Local/sesión (`FavoritosService`) |
-| 5 | Perfil | Avatar, nombre editable, stats (favoritos, géneros únicos) | Local/sesión |
+| 4 | Favoritos | Lista de favoritos o estado vacío | Local persistente (`FavoritosService` y `DatosLocalesService`) |
+| 5 | Perfil | Avatar, nombre editable, stats (favoritos, géneros únicos) | Local persistente |
 
 ### Flujo de navegación
 
-- Barra inferior (`IndexedStack`): Inicio ↔ Catálogo ↔ Favoritos ↔ Perfil (conserva estado).
+- Barra inferior (`IndexedStack`): Inicio ↔ Catálogo ↔ Favoritos ↔ Perfil (conserva estado). Nombre y favoritos se recuperan al volver a abrir la aplicación.
 - Inicio/Catálogo/Favoritos → Detalle (tap en tarjeta, `Navigator.push`).
 - Detalle → volver (`Navigator.pop`).
 - Inicio tiene accesos directos a Favoritos y Catálogo en el AppBar.
@@ -99,7 +99,7 @@ Flutter App (lib/)
   ├─ Pantallas: Inicio / Catálogo / Detalle / Favoritos / Perfil
   ├─ Servicios:  VideojuegoService  ──HTTP──▶  json-server (api-mock/db.json)
   │                                      └──fallback──▶ assets/data/videojuegos.json
-  └─ Estado:     FavoritosService (ChangeNotifier, sesión)
+  └─ Estado:     FavoritosService (ChangeNotifier + almacenamiento local)
 ```
 
 ### Flujo técnico (ejemplo)
@@ -187,7 +187,7 @@ con la IP de la PC. Ver `docs/API.md` para el detalle.
 
 ### Evidencia de la app corriendo
 
-Estas capturas se tomaron con Flutter Web y la API levantada. En Detalle se
+Estas capturas corresponden a la entrega base con Flutter Web y la API levantada; no son capturas nuevas de los controles de recarga ni de persistencia. En Detalle se
 tocó el corazón para guardar Minecraft; por eso Favoritos muestra 1 juego y
 Perfil muestra 1 favorito y 1 género (flujo real de extremo a extremo).
 
@@ -327,7 +327,7 @@ Future<void> _actualizarDesdeApi() async {
 | Catálogo | `lib/screens/catalogo_screen.dart` | `GET /videojuegos` | `initState` → `cargarVideojuegos()` | Llena lista; búsqueda y filtro por género sobre la respuesta | Loader, `EstadoVacio` en error, `EstadoVacio` sin resultados |
 | Detalle | `lib/screens/detalle_screen.dart` | `GET /videojuegos/:id` | `initState` → `_actualizarDesdeApi()` | Actualiza portada, nombre, género, calificación, plataformas, descripción | Si falla, conserva el objeto recibido desde la lista |
 
-**No consumen endpoint HTTP:** Favoritos (`FavoritosService`, sesión) y Perfil (sesión).
+**No consumen endpoint HTTP:** Favoritos (`FavoritosService` y almacenamiento local) y Perfil (almacenamiento local).
 
 **Prueba manual rápida:**
 ```powershell
@@ -344,7 +344,7 @@ dart run tools/probar_api.dart             # prueba CLI del consumo real
 
 - **Repo:** https://github.com/LuisAlexisMorales/gamezone
 - **Ramas relevantes:** `main`, `feature/favoritos`, `feature/perfil-navegacion`, `feature/api-videojuegos`.
-- **PRs fusionados:** #1 modelo, #2 favoritos, #3 perfil/navegación, #4 API (primera entrega) y #5 API + diseño Figma (merge en `8e150cc`). Borrador del PR #5 en `PR_API.md`.
+- **PRs fusionados:** #1 modelo, #2 favoritos, #3 perfil/navegación, #4 API (primera entrega) , #5 API + diseño Figma (merge en `8e150cc`) y #6 persistencia local (merge en `ef8bdea`). Borrador del PR #5 en `PR_API.md`.
 
 ### Commits destacados (recientes)
 
@@ -363,12 +363,12 @@ dart run tools/probar_api.dart             # prueba CLI del consumo real
 
 ## 10. Pruebas y verificación
 
-Ejecutado en esta entrega:
+Validación automatizada de la versión actualizada:
 
 ```powershell
 flutter pub get
 flutter analyze --no-pub   # No issues found
-flutter test --no-pub      # 18 tests passed (12 existentes + 6 API)
+flutter test --no-pub      # 25 tests passed (18 de la base + 5 de persistencia + 2 de recarga)
 flutter build web --release --no-pub  # Built build\web
 dart run tools/probar_api.dart        # GET /videojuegos -> 6; GET /videojuegos/1 OK
 ```
@@ -379,10 +379,10 @@ Las pruebas de API (`test/api_test.dart`) usan `MockClient` de `package:http/tes
 
 ## 11. Conclusiones y mejoras futuras
 
-**Conclusiones.** GameZone cumple el flujo base de una app de catálogo: diseño (guía + referencia), navegación por 5 pantallas, consumo real de endpoints REST (`GET /videojuegos`, `GET /videojuegos/:id`), manejo de loading/error/vacío, favoritos en sesión y documentación con commits.
+**Conclusiones.** GameZone cumple el flujo base de una app de catálogo: diseño (guía + referencia), navegación por 5 pantallas, consumo real de endpoints REST (`GET /videojuegos`, `GET /videojuegos/:id`), manejo de loading/error/vacío, favoritos persistentes en el dispositivo y documentación con commits.
 
 **Mejoras futuras.**
-- Persistir favoritos/perfil en almacenamiento local (`shared_preferences`/SQLite).
+- Sincronizar favoritos entre dispositivos mediante un servicio con cuentas de usuario.
 - Autenticación y favoritos por usuario.
 - Paginación/búsqueda en servidor (`json-server` ya soporta `?q=` y `_page`).
 - Deploy de la API mock a un servicio público para que la app funcione sin localhost.
@@ -402,6 +402,25 @@ Las pruebas de API (`test/api_test.dart`) usan `MockClient` de `package:http/tes
 - [ ] Revisar que el repo sea accesible para el docente.
 - [x] Agregar capturas de la app corriendo, de los endpoints y del flujo (`docs/capturas/`).
 
-## Mejora posterior: persistencia local (pendiente de revisión)
 
-Se implementó el guardado de favoritos y nombre con shared_preferences en una rama nueva. Los apartados anteriores describen la entrega base; esta mejora reemplaza el comportamiento de sesión una vez integrada. Consulta [PERSISTENCIA.md](PERSISTENCIA.md) para detalles, pruebas y evidencia manual pendiente. No se ha fusionado automáticamente ni se han actualizado las capturas de Figma o el Word.
+## 12. Mejoras integradas y aportación del integrante 2
+
+El PR #6 de al3-dan se integró en main con el merge ef8bdea. Conserva nombre y favoritos entre reinicios mediante shared_preferences. La recuperación ocurre antes de mostrar las pantallas; las estadísticas usan los favoritos restaurados. Las escrituras se procesan en orden y el usuario puede reintentar un guardado fallido. Los datos permanecen en el mismo dispositivo; en web se requiere el mismo navegador y origen, incluido el puerto.
+
+También se añadieron Actualizar destacados en Inicio, Actualizar catálogo, Reintentar ante fallos de carga y Limpiar búsqueda. Detalle usa Volver para regresar a su pantalla de origen. Inicio conserva su solicitud mientras se reconstruye la interfaz, evitando cargas repetidas innecesarias. Android declara el permiso de Internet en el manifiesto principal; la API HTTP de desarrollo debe probarse con la configuración de red de la plataforma y no equivale a un servicio público HTTPS.
+
+Estas mejoras se prepararon con asistencia de Codex y commits con la identidad Git configurada de al3-dan. No sustituyen la revisión entre compañeros ni demuestran por sí solas la actividad conjunta de conflictos.
+
+### Correspondencia con Figma
+
+Figma Make es un prototipo independiente de Flutter. Su guardado usa localStorage; Flutter usa shared_preferences. El diseño incorpora el mensaje de guardado y un panel externo para los estados de demostración, marcados como simulaciones. Las pantallas principales conservan Inicio, Catálogo, Detalle, Favoritos y Perfil.
+
+La publicación en Comunidad devolvió un error de permisos y no se confirmó la publicación de la última versión. El enlace editable del proyecto conserva los cambios; el propietario debe verificar el acceso del docente y la publicación si forma parte de la entrega.
+
+### Verificación y pendientes reales
+
+- 25 pruebas automatizadas aprobadas, análisis sin incidencias y compilación web release correcta.
+- Las pruebas de persistencia recrean el servicio con almacenamiento simulado; no equivalen a una prueba manual observada en un dispositivo físico.
+- La bina debe registrar el resultado manual de guardar nombre y favoritos, cerrar y abrir, y comprobar una eliminación persistida, con capturas reales.
+- Los cinco conflictos descritos en CONFLICTOS_GIT.md siguen siendo ejercicios automáticos de práctica; falta la evidencia de participación conjunta si la rúbrica la exige.
+- Revisar acceso del docente al repositorio y a Figma, actualizar capturas y preparar la defensa técnica.

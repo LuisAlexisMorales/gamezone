@@ -88,24 +88,24 @@ textos, colores y formas reales de la app. Hay vistas PNG en
 - Nota Figma: `GET /videojuegos/:id al initState. Si falla, conserva el videojuego recibido desde la lista.`
 
 ## Pantalla 4 — Favoritos
-**Fuente de datos:** local/sesión (`FavoritosService`, `ChangeNotifier`). **No consume endpoint.**
+**Fuente de datos:** almacenamiento local persistente (`FavoritosService`, `ChangeNotifier`). **No consume endpoint.**
 
 - AppBar navy: "Favoritos".
 - Variante A (vacío): icono corazón grande, "Todavía no tienes favoritos", "Agrega juegos con el corazón desde su detalle y aparecerán aquí.", botón "Explorar catálogo".
 - Variante B (con items): lista de tarjetas con botón para quitar favorito.
 - Bottom nav: Favoritos **activo**.
-- Nota Figma: `Estado local de sesión (FavoritosService). Sin endpoint HTTP.`
+- Nota Figma: `Estado local persistente (FavoritosService). Sin endpoint HTTP; se recuperan al reiniciar.`
 
 ## Pantalla 5 — Perfil
-**Fuente de datos:** local/sesión. **No consume endpoint.**
+**Fuente de datos:** almacenamiento local persistente. **No consume endpoint.**
 
 - AppBar navy: "Perfil".
 - Avatar circular teal con inicial del nombre.
 - Nombre (ej. "Luis") + icono lápiz (editable) + caption "Nombre editable".
 - Dos tarjetas de estadística: "Favoritos" (número) y "Géneros únicos" (número).
-- Card informativa: "Los datos se guardan durante la sesión".
+- Card informativa: "Tu nombre y tus favoritos se guardan en este dispositivo".
 - Bottom nav: Perfil **activo**.
-- Nota Figma: `Datos locales de sesión. Nombre editable, stats calculadas desde FavoritosService.`
+- Nota Figma: `Datos locales persistentes. Nombre editable, stats calculadas desde FavoritosService.`
 
 ## Frame 0 — Flujo de navegación
 
@@ -124,3 +124,7 @@ Dibuja flechas:
 - [ ] Prototipar las transiciones (accesos, tarjetas → Detalle, barra inferior).
 - [x] Link de Figma compartido (cualquier persona con el enlace puede ver).
 - [x] Capturas PNG exportadas en `docs/figma/` y enlazadas en el reporte.
+
+## Actualización integrada
+
+El prototipo Make mantiene una implementación propia en localStorage, independiente de shared_preferences en Flutter. El PR #6 está fusionado. Se añadieron controles de recarga, limpieza y retorno, y los estados simulados se presentan en un panel externo. La publicación de Comunidad sigue bloqueada por permisos; no se ha confirmado la última versión pública. Las imágenes de docs/figma corresponden a la entrega base y requieren una nueva exportación para mostrar estos controles.

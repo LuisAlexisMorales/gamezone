@@ -1,7 +1,7 @@
 # Persistencia local de favoritos y perfil
 
 Contribución preparada en `feature/persistencia-favoritos-perfil` con la identidad
-Git configurada de `al3-dan`, con asistencia de Codex. Requiere revisión del compañero.
+Git configurada de `al3-dan`, con asistencia de Codex. Integrado en main mediante el PR #6 (ef8bdea), por solicitud del usuario. La revisión conjunta sigue siendo evidencia separada.
 
 ## Cambio visible
 Antes, cerrar la aplicación borraba favoritos y nombre. Ahora se recuperan al
@@ -31,8 +31,7 @@ Para registrar evidencia real (pendiente de ejecutar y capturar por la bina):
 6. Adjuntar capturas y resultados al PR y pedir revisión al compañero.
 
 Este PR no sustituye la actividad conjunta de cinco conflictos de la rúbrica.
-Los diseños históricos de Figma todavía describen datos de sesión; actualizar
-esa anotación cuando el equipo acepte esta mejora.
+Figma Make ya refleja la persistencia local y sus simulaciones se muestran en un panel separado. Las capturas históricas y la versión pública pueden seguir mostrando la entrega base.
 
 ## Resultado de esta implementación
 - `flutter analyze --no-pub`: sin incidencias.
