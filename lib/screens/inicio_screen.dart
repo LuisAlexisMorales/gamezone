@@ -8,13 +8,28 @@ import 'catalogo_screen.dart';
 import 'detalle_screen.dart';
 import 'favoritos_screen.dart';
 
-class InicioScreen extends StatelessWidget {
+class InicioScreen extends StatefulWidget {
   final VoidCallback? alAbrirCatalogo;
   final VoidCallback? alAbrirFavoritos;
 
-  InicioScreen({super.key, this.alAbrirCatalogo, this.alAbrirFavoritos});
+  final VideojuegoService? servicio;
+  const InicioScreen({
+    super.key,
+    this.alAbrirCatalogo,
+    this.alAbrirFavoritos,
+    this.servicio,
+  });
+  @override
+  State<InicioScreen> createState() => _InicioScreenState();
+}
 
-  final VideojuegoService servicio = VideojuegoService();
+class _InicioScreenState extends State<InicioScreen> {
+  late final VideojuegoService servicio =
+      widget.servicio ?? VideojuegoService();
+  late Future<List<Videojuego>> carga = servicio.cargarVideojuegos();
+  void recargar() => setState(() {
+    carga = servicio.cargarVideojuegos();
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,10 +38,15 @@ class InicioScreen extends StatelessWidget {
         title: const Text('GameZone'),
         actions: [
           IconButton(
+            tooltip: 'Actualizar destacados',
+            onPressed: recargar,
+            icon: const Icon(Icons.refresh),
+          ),
+          IconButton(
             tooltip: 'Abrir favoritos',
             icon: const Icon(Icons.favorite),
             onPressed:
-                alAbrirFavoritos ??
+                widget.alAbrirFavoritos ??
                 () => Navigator.push(
                   context,
                   MaterialPageRoute<void>(
@@ -38,7 +58,7 @@ class InicioScreen extends StatelessWidget {
             tooltip: 'Abrir catálogo',
             icon: const Icon(Icons.grid_view_rounded),
             onPressed:
-                alAbrirCatalogo ??
+                widget.alAbrirCatalogo ??
                 () {
                   Navigator.push(
                     context,
@@ -51,7 +71,7 @@ class InicioScreen extends StatelessWidget {
         ],
       ),
       body: FutureBuilder<List<Videojuego>>(
-        future: servicio.cargarVideojuegos(),
+        future: carga,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
@@ -59,13 +79,15 @@ class InicioScreen extends StatelessWidget {
 
           if (snapshot.hasError) {
             return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(
-                  'No fue posible cargar el catálogo.\n'
-                  '${snapshot.error}',
-                  textAlign: TextAlign.center,
-                ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('No fue posible cargar el catálogo.'),
+                  FilledButton(
+                    onPressed: recargar,
+                    child: const Text('Reintentar'),
+                  ),
+                ],
               ),
             );
           }
@@ -95,7 +117,7 @@ class InicioScreen extends StatelessWidget {
                 titulo: 'Juegos destacados',
                 accion: 'Ver catálogo',
                 alPresionar:
-                    alAbrirCatalogo ??
+                    widget.alAbrirCatalogo ??
                     () {
                       Navigator.push(
                         context,
@@ -121,7 +143,7 @@ class InicioScreen extends StatelessWidget {
               const SizedBox(height: 12),
               FilledButton.icon(
                 onPressed:
-                    alAbrirCatalogo ??
+                    widget.alAbrirCatalogo ??
                     () {
                       Navigator.push(
                         context,

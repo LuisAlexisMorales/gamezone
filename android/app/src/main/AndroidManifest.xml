@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- API e imágenes remotas también en compilaciones de distribución. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="gamezone"
         android:name="${applicationName}"

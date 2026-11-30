@@ -8,14 +8,16 @@ import '../widgets/estado_vacio.dart';
 import 'detalle_screen.dart';
 
 class CatalogoScreen extends StatefulWidget {
-  const CatalogoScreen({super.key});
+  final VideojuegoService? servicio;
+  const CatalogoScreen({super.key, this.servicio});
 
   @override
   State<CatalogoScreen> createState() => _CatalogoScreenState();
 }
 
 class _CatalogoScreenState extends State<CatalogoScreen> {
-  final VideojuegoService servicio = VideojuegoService();
+  late final VideojuegoService servicio =
+      widget.servicio ?? VideojuegoService();
   final TextEditingController buscador = TextEditingController();
   late Future<List<Videojuego>> futuroVideojuegos;
 
@@ -28,6 +30,10 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
     futuroVideojuegos = servicio.cargarVideojuegos();
   }
 
+  void recargar() => setState(() {
+    futuroVideojuegos = servicio.cargarVideojuegos();
+  });
+
   @override
   void dispose() {
     buscador.dispose();
@@ -37,7 +43,16 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Catálogo')),
+      appBar: AppBar(
+        title: const Text('Catálogo'),
+        actions: [
+          IconButton(
+            tooltip: 'Actualizar catálogo',
+            onPressed: recargar,
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+      ),
       body: FutureBuilder<List<Videojuego>>(
         future: futuroVideojuegos,
         builder: (context, snapshot) {
@@ -46,10 +61,27 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
           }
 
           if (snapshot.hasError) {
-            return const EstadoVacio(
-              icono: Icons.error_outline,
-              titulo: 'No fue posible cargar el catálogo',
-              descripcion: 'Regresa a Inicio y vuelve a intentarlo.',
+            return Column(
+              children: [
+                const Expanded(
+                  child: EstadoVacio(
+                    icono: Icons.error_outline,
+                    titulo: 'No fue posible cargar el catálogo',
+                    descripcion: 'Comprueba la conexión y vuelve a intentarlo.',
+                  ),
+                ),
+                SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: FilledButton.icon(
+                      onPressed: recargar,
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Reintentar'),
+                    ),
+                  ),
+                ),
+              ],
             );
           }
 
@@ -60,14 +92,16 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
             ...juegos.map((juego) => juego.genero).toSet(),
           ];
 
+          final generoActivo = generos.contains(generoSeleccionado)
+              ? generoSeleccionado
+              : 'Todos';
           final filtrados = juegos.where((juego) {
             final coincideNombre = juego.nombre.toLowerCase().contains(
               textoBusqueda.toLowerCase(),
             );
 
             final coincideGenero =
-                generoSeleccionado == 'Todos' ||
-                juego.genero == generoSeleccionado;
+                generoActivo == 'Todos' || juego.genero == generoActivo;
 
             return coincideNombre && coincideGenero;
           }).toList();
@@ -83,9 +117,19 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
                       textoBusqueda = valor;
                     });
                   },
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     hintText: 'Buscar videojuego...',
-                    prefixIcon: Icon(Icons.search),
+                    prefixIcon: const Icon(Icons.search),
+                    suffixIcon: textoBusqueda.isEmpty
+                        ? null
+                        : IconButton(
+                            tooltip: 'Limpiar búsqueda',
+                            icon: const Icon(Icons.clear),
+                            onPressed: () {
+                              buscador.clear();
+                              setState(() => textoBusqueda = '');
+                            },
+                          ),
                   ),
                 ),
               ),
@@ -99,7 +143,7 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
                       const SizedBox(width: 8),
                   itemBuilder: (context, index) {
                     final genero = generos[index];
-                    final seleccionado = genero == generoSeleccionado;
+                    final seleccionado = genero == generoActivo;
 
                     return ChoiceChip(
                       label: genero == 'Todos'

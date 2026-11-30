@@ -49,3 +49,6 @@ app.*.map.json
 
 # API mock (Node)
 api-mock/node_modules/
+
+# Archivos de compilación Android
+/android/build/

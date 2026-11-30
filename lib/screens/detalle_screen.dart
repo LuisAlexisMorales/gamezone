@@ -58,7 +58,10 @@ class _DetalleScreenState extends State<DetalleScreen> {
       appBar: AppBar(
         title: const Text('Detalle del videojuego'),
         actions: [
-          BotonFavorito(videojuego: videojuego, servicio: widget.favoritosService),
+          BotonFavorito(
+            videojuego: videojuego,
+            servicio: widget.favoritosService,
+          ),
         ],
       ),
       body: SingleChildScrollView(
@@ -140,7 +143,7 @@ class _DetalleScreenState extends State<DetalleScreen> {
                   Navigator.pop(context);
                 },
                 icon: const Icon(Icons.arrow_back),
-                label: const Text('Volver al catálogo'),
+                label: const Text('Volver'),
               ),
             ),
           ],
