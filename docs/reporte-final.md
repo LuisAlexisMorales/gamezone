@@ -401,3 +401,7 @@ Las pruebas de API (`test/api_test.dart`) usan `MockClient` de `package:http/tes
 - [x] Crear y fusionar el PR de `feature/api-videojuegos` → `main` (PR #5, merge `8e150cc`).
 - [ ] Revisar que el repo sea accesible para el docente.
 - [x] Agregar capturas de la app corriendo, de los endpoints y del flujo (`docs/capturas/`).
+
+## Mejora posterior: persistencia local (pendiente de revisión)
+
+Se implementó el guardado de favoritos y nombre con shared_preferences en una rama nueva. Los apartados anteriores describen la entrega base; esta mejora reemplaza el comportamiento de sesión una vez integrada. Consulta [PERSISTENCIA.md](PERSISTENCIA.md) para detalles, pruebas y evidencia manual pendiente. No se ha fusionado automáticamente ni se han actualizado las capturas de Figma o el Word.

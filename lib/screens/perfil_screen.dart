@@ -1,19 +1,25 @@
 import 'package:flutter/material.dart';
 
 import '../services/favoritos_service.dart';
+import '../services/datos_locales_service.dart';
 import '../widgets/avatar_perfil.dart';
 import '../widgets/tarjeta_estadistica.dart';
 
 class PerfilScreen extends StatefulWidget {
   final FavoritosService? servicio;
-  const PerfilScreen({super.key, this.servicio});
+  final DatosLocalesService? datos;
+  const PerfilScreen({super.key, this.servicio, this.datos});
 
   @override
   State<PerfilScreen> createState() => _PerfilScreenState();
 }
 
 class _PerfilScreenState extends State<PerfilScreen> {
-  String nombre = 'Jugador';
+  String nombreTemporal = 'Jugador';
+  DatosLocalesService? get datos =>
+      widget.datos ??
+      (widget.servicio == null ? DatosLocalesService.instancia : null);
+  String get nombre => datos?.nombre ?? nombreTemporal;
   final controlador = TextEditingController();
 
   @override
@@ -57,7 +63,15 @@ class _PerfilScreenState extends State<PerfilScreen> {
         ],
       ),
     );
-    if (mounted && nuevoNombre != null) setState(() => nombre = nuevoNombre);
+    if (mounted && nuevoNombre != null) {
+      setState(() {
+        if (datos != null) {
+          datos!.cambiarNombre(nuevoNombre);
+        } else {
+          nombreTemporal = nuevoNombre;
+        }
+      });
+    }
   }
 
   @override
@@ -66,7 +80,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Perfil')),
       body: ListenableBuilder(
-        listenable: servicio,
+        listenable: Listenable.merge([servicio, datos]),
         builder: (context, child) {
           final favoritos = servicio.favoritos;
           final generos = favoritos.map((juego) => juego.genero).toSet();
@@ -88,7 +102,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
                 ),
               ),
               const Text(
-                'Tu perfil y tus favoritos se guardan durante esta sesión.',
+                'Tu nombre y tus favoritos se guardan en este dispositivo.',
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),
